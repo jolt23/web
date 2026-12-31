@@ -6,7 +6,6 @@ Overview
 
 - Framework: React 18 + TypeScript
 - Bundler: Vite
-- Routing: react-router-dom
 - Testing: Vitest + Testing Library
 - Linting: ESLint + Prettier
 - Hosting: Firebase Hosting (output: `dist/web`)
@@ -19,14 +18,7 @@ Quick start
 npm ci
 ```
 
-2. Create local environment file (see `.env.example`):
-
-```
-cp .env.example .env.local
-# then edit .env.local and paste your VITE_FIREBASE_* values
-```
-
-3. Run dev server:
+2. Run dev server:
 
 ```bash
 npm run dev
@@ -63,23 +55,6 @@ npm run prepare
 
 This sets up a `pre-commit` hook that runs `pretty-quick --staged` and `eslint` on staged files.
 
-Environment variables / Firebase
-
-This project uses Vite env variables. Required keys (in `.env.local`) are:
-
-```
-VITE_FIREBASE_API_KEY=
-VITE_FIREBASE_AUTH_DOMAIN=
-VITE_FIREBASE_PROJECT_ID=
-VITE_FIREBASE_STORAGE_BUCKET=
-VITE_FIREBASE_MESSAGING_SENDER_ID=
-VITE_FIREBASE_APP_ID=
-VITE_FIREBASE_MEASUREMENT_ID=
-```
-
-- `src/firebase.ts` reads `import.meta.env.VITE_FIREBASE_*` and initializes Firebase.
-- Do NOT commit any `.env.*` files; they are ignored by `.gitignore`.
-
 Firebase deploy
 
 ```bash
@@ -89,7 +64,6 @@ npx firebase deploy --only hosting
 
 CI / GitHub Actions
 
-- Make sure CI injects `VITE_FIREBASE_*` variables prior to `npm run build`.
 - Provide a `FIREBASE_TOKEN` secret to run `npx firebase deploy --only hosting` in CI.
 
 Example GitHub Actions snippet (build + deploy):
@@ -110,13 +84,6 @@ jobs:
           node-version: 18
       - run: npm ci
       - name: Build
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: npm run build
       - name: Deploy
         env:
@@ -127,11 +94,9 @@ jobs:
 Project layout (important files)
 
 - `src/main.tsx` — React entry
-- `src/App.tsx` — Router + app shell
-- `src/pages/*` — route pages (Home, SecondPage)
+- `src/App.tsx` — App shell and section navigation
 - `src/components/*` — React components
 - `src/assets` — static assets (css/js/img/lib)
-- `src/firebase.ts` — Firebase initializer
 - `vite.config.ts` — Vite config (root `src`, publicDir `assets`, outDir `../dist/web`)
 - `firebase.json` — Firebase hosting config (rewrites for SPA)
 
@@ -146,7 +111,6 @@ Removing Angular files
 
 Troubleshooting
 
-- If your Firebase config isn't applied in production, confirm your CI injects `VITE_FIREBASE_*` before running `npm run build`.
 - If lint fails, run `npm run lint` locally and fix issues or ask me to adjust ESLint rules.
 
 Want help?
@@ -155,6 +119,5 @@ If you'd like I can:
 
 - Add a full `.github/workflows/deploy.yml` workflow file
 - Add CONTRIBUTING.md with style rules
-- Add sample auth flows (Firebase Auth) and example Firestore usage
 
 Open an issue or ask me which of the above you'd like me to implement next.
